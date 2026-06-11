@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메타PRO 분석 보고서 - 손지예 (수학)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --navy-deep: #071428;
+    --gold: #C9A84C;
+    --gold-light: #E8D08C;
+    --white: #FFFFFF;
+    --gray-50: #F8F9FA;
+    --gray-100: #F1F3F5;
+    --gray-200: #E9ECEF;
+    --gray-400: #ADB5BD;
+    --gray-600: #6C757D;
+    --gray-800: #343A40;
+    --red: #E63946;
+    --blue: #2B6CB0;
+    --blue-bg: #EBF4FF;
+    --orange: #D97706;
+    --orange-bg: #FFFBEB;
+    --purple: #7C3AED;
+    --purple-bg: #F3EEFF;
+    --green: #2D8A56;
+    --green-bg: #EDFCF2;
+    --teal: #0D9488;
+    --teal-bg: #F0FDFA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.8;
+    font-size: 15px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0B1D3A 0%, #071428 60%, #0E2545 100%);
+    padding: 48px 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border: 2px solid rgba(201,168,76,0.12);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 40px;
+    width: 200px; height: 200px;
+    border: 1.5px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  /* ── INFO BAR ── */
+  .info-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .info-item {
+    padding: 18px 20px;
+    border-right: 1px solid var(--gray-200);
+    text-align: center;
+  }
+  .info-item:last-child { border-right: none; }
+  .info-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gray-400);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .info-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* ── SCORE HERO (4칸) ── */
+  .score-hero {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .score-card {
+    padding: 22px 16px;
+    text-align: center;
+    border-right: 1px solid var(--gray-200);
+  }
+  .score-card:last-child { border-right: none; }
+  .score-card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .score-card-value {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .score-card-unit { font-size: 11px; color: var(--gray-600); }
+  .sc-raw .score-card-label { color: var(--gray-600); }
+  .sc-raw .score-card-value { color: var(--navy); }
+  .sc-p .score-card-label { color: var(--blue); }
+  .sc-p .score-card-value { color: var(--blue); }
+  .sc-a { background: linear-gradient(180deg, #FFFDF5 0%, var(--white) 100%); }
+  .sc-a .score-card-label { color: var(--gold); }
+  .sc-a .score-card-value { color: var(--gold); }
+  .sc-aplus { background: linear-gradient(180deg, #F0FDF4 0%, var(--white) 100%); }
+  .sc-aplus .score-card-label { color: var(--green); }
+  .sc-aplus .score-card-value { color: var(--green); }
+
+  /* ── CONTENT ── */
+  .content { padding: 0 48px 48px; }
+  .section { margin-top: 40px; }
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    display: inline;
+    vertical-align: middle;
+  }
+  .section-line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--navy), var(--gold), transparent);
+    margin-top: 10px;
+    margin-bottom: 24px;
+    border-radius: 1px;
+  }
+
+  /* ── 5-STAGE BAR ── */
+  .meta-stages {
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .stage { flex: 1; padding: 16px 8px; text-align: center; }
+  .stage-icon { font-size: 22px; margin-bottom: 4px; }
+  .stage-name { font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 2px; }
+  .stage-count { font-size: 22px; font-weight: 900; line-height: 1.1; }
+  .stage-pct { font-size: 11px; font-weight: 500; opacity: 0.7; }
+  .stage-sub { font-size: 9px; margin-top: 4px; opacity: 0.6; line-height: 1.3; }
+  .s-확 { background: #E8F5E9; color: #1B5E20; }
+  .s-찍 { background: #FFF3E0; color: #E65100; }
+  .s-시 { background: #E3F2FD; color: #0D47A1; }
+  .s-실 { background: #FCE4EC; color: #B71C1C; }
+  .s-모 { background: #F3E5F5; color: #4A148C; }
+
+  /* ── 문항 분포표 ── */
+  .dist-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .dist-table th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+  }
+  .dist-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: top;
+  }
+  .dist-table tr:last-child td { border-bottom: none; }
+  .dist-table tr:nth-child(even) td { background: var(--gray-50); }
+  .dt-stage {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .dt-확 { color: #1B5E20; }
+  .dt-찍 { color: #E65100; }
+  .dt-시 { color: #0D47A1; }
+  .dt-실 { color: #B71C1C; }
+  .dt-모 { color: #6A1B9A; }
+  .num-pill {
+    display: inline-block;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    color: var(--gray-600);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin: 2px 2px;
+  }
+
+  /* ── 점수 지표 3종 ── */
+  .score-trio {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .trio-card {
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+    border: 1px solid var(--gray-200);
+  }
+  .trio-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .trio-value {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .trio-desc { font-size: 11px; color: var(--gray-600); line-height: 1.4; }
+  .tc-p { background: var(--blue-bg); border-color: #BFDBFE; }
+  .tc-p .trio-label { color: var(--blue); }
+  .tc-p .trio-value { color: var(--blue); }
+  .tc-a { background: #FFFDF5; border-color: #FDE68A; }
+  .tc-a .trio-label { color: #92400E; }
+  .tc-a .trio-value { color: var(--gold); }
+  .tc-aplus { background: var(--green-bg); border-color: #A7F3D0; }
+  .tc-aplus .trio-label { color: var(--green); }
+  .tc-aplus .trio-value { color: var(--green); }
+
+  /* ── MEMO BOX ── */
+  .memo-box {
+    background: linear-gradient(135deg, #FFFEF0 0%, #FFFBE6 100%);
+    border: 1.5px dashed #D97706;
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin: 14px 0;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .memo-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .memo-tag {
+    display: inline-block;
+    background: #FEF3C7;
+    border: 1px solid #FCD34D;
+    color: #92400E;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin: 2px 4px 2px 0;
+    font-family: 'Noto Serif KR', serif;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: linear-gradient(135deg, #FAFBFF 0%, #F5F7FF 100%);
+    border-left: 4px solid var(--navy);
+    border-radius: 0 10px 10px 0;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .callout-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .callout p { margin-bottom: 6px; }
+  .callout strong { color: var(--navy); }
+  .callout-green {
+    background: linear-gradient(135deg, #F0FFF4 0%, #ECFDF5 100%);
+    border-left-color: var(--green);
+  }
+  .callout-green .callout-title { color: var(--green); }
+  .callout-green strong { color: #065F46; }
+
+  /* ── AREA CARDS ── */
+  .area-card {
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .area-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .area-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .area-body {
+    padding: 0 20px 18px;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .err-badges { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .err-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .eb-mo  { background: #F3E5F5; color: #6A1B9A; }
+  .eb-sil { background: #FCE4EC; color: #C62828; }
+  .eb-mental { background: #FFF3E0; color: #C05621; }
+
+  .ah-mental  { background: #FFF5F5; color: #9B1C1C; border-bottom: 1px solid #FECACA; }
+  .ah-mental  .area-tag { background: var(--red); color: var(--white); }
+  .ah-read    { background: var(--orange-bg); color: #92400E; border-bottom: 1px solid #FDE68A; }
+  .ah-read    .area-tag { background: var(--orange); color: var(--white); }
+  .ah-case    { background: var(--purple-bg); color: var(--purple); border-bottom: 1px solid #E8DEFF; }
+  .ah-case    .area-tag { background: var(--purple); color: var(--white); }
+
+  /* ── SOLUTION CARDS ── */
+  .sol-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sol-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+  }
+  .sol-1::before { background: linear-gradient(180deg, var(--red), #F87171); }
+  .sol-2::before { background: linear-gradient(180deg, var(--orange), #FCD34D); }
+  .sol-3::before { background: linear-gradient(180deg, var(--purple), #A78BFA); }
+  .sol-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .sol-1 .sol-num { color: var(--red); }
+  .sol-2 .sol-num { color: var(--orange); }
+  .sol-3 .sol-num { color: var(--purple); }
+  .urgent-badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  .sol-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .sol-body { font-size: 14px; line-height: 2; }
+  .sol-action {
+    background: var(--gray-50);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    border-left: 3px solid var(--gray-200);
+    line-height: 1.9;
+  }
+  .sol-action + .sol-action { margin-top: 8px; }
+  .sol-action-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    margin-bottom: 6px;
+  }
+
+  /* ── 3분 룰 TIMER BOX ── */
+  .timer-box {
+    background: linear-gradient(135deg, #FFF5F5 0%, #FFF0F0 100%);
+    border: 1.5px solid #FECACA;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .timer-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+  .timer-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #7F1D1D;
+  }
+  .timer-rule {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+
+  /* ── FINAL ── */
+  .final-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    border-radius: 14px;
+    padding: 32px;
+    margin-top: 32px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .final-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border: 1.5px solid rgba(201,168,76,0.12);
+    border-radius: 50%;
+  }
+  .final-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+  .final-box p {
+    font-size: 15px;
+    line-height: 2;
+    color: rgba(255,255,255,0.88);
+  }
+  .final-box strong { color: var(--gold-light); }
+  .final-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .final-hl {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.8);
+  }
+  .final-hl-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--gray-100);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-200);
+  }
+  .footer-logo {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 13px;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; max-width: 100%; }
+    .header { padding: 32px 36px 28px; }
+    .content { padding: 0 36px 36px; }
+    .final-box, .sol-card, .area-card { break-inside: avoid; }
+  }
+  @media (max-width: 640px) {
+    .header { padding: 32px 24px 28px; }
+    .info-bar { grid-template-columns: repeat(2, 1fr); }
+    .info-item:nth-child(2) { border-right: none; }
+    .score-hero { grid-template-columns: repeat(2, 1fr); }
+    .score-card:nth-child(2) { border-right: none; }
+    .score-card:nth-child(3), .score-card:nth-child(4) { border-top: 1px solid var(--gray-200); }
+    .content { padding: 0 24px 36px; }
+    .meta-stages { flex-direction: column; }
+    .score-trio { grid-template-columns: 1fr; }
+    .final-highlights { grid-template-columns: 1fr; }
+    .timer-box { flex-direction: column; gap: 8px; }
+    .footer { padding: 16px 24px; flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">◆ META PRO ANALYSIS REPORT</div>
+    <h1>수능문제 <span>메타인지</span> 분석 보고서</h1>
+    <div class="header-sub">6월 모의평가 · 수학영역 · 전체 30문항</div>
+  </div>
+
+  <!-- INFO BAR -->
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-label">이름</div>
+      <div class="info-value">손지예</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">학년</div>
+      <div class="info-value">고3</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">과목</div>
+      <div class="info-value">수학</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">목표</div>
+      <div class="info-value">가천대</div>
+    </div>
+  </div>
+
+  <!-- SCORE HERO (4칸) -->
+  <div class="score-hero">
+    <div class="score-card sc-raw">
+      <div class="score-card-label">원점수</div>
+      <div class="score-card-value">72</div>
+      <div class="score-card-unit">30문항 중 23문항 정답</div>
+    </div>
+    <div class="score-card sc-p">
+      <div class="score-card-label">P점수<br>진짜 내 실력</div>
+      <div class="score-card-value">72</div>
+      <div class="score-card-unit">'찍' 0문항 → 원점수 = P점수</div>
+    </div>
+    <div class="score-card sc-a">
+      <div class="score-card-label">메타 A점수<br>스킬 보완 시</div>
+      <div class="score-card-value">76</div>
+      <div class="score-card-unit">P점수 + 실수 8점의 50%</div>
+    </div>
+    <div class="score-card sc-aplus">
+      <div class="score-card-label">메타 A+점수<br>완전 회수 시</div>
+      <div class="score-card-value">90</div>
+      <div class="score-card-unit">실수 100% + 모름 50% 회수</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- SECTION 1 -->
+    <div class="section">
+      <span class="section-num">1</span>
+      <span class="section-title">메타인지 5단계 심층 분석 (확·찍·시·실·모)</span>
+      <div class="section-line"></div>
+
+      <p style="font-size:14px; color:var(--gray-600); margin-bottom:18px; line-height:1.8;">
+        학생이 직접 체크한 데이터를 바탕으로 환산한 메타인지 분류 결과입니다. 전체 30문항을 5단계로 분석했습니다.
+      </p>
+
+      <div class="meta-stages">
+        <div class="stage s-확">
+          <div class="stage-icon">✅</div>
+          <div class="stage-name">확</div>
+          <div class="stage-count">23</div>
+          <div class="stage-pct">76.7%</div>
+          <div class="stage-sub">72점 확보</div>
+        </div>
+        <div class="stage s-찍">
+          <div class="stage-icon">🎲</div>
+          <div class="stage-name">찍</div>
+          <div class="stage-count">0</div>
+          <div class="stage-pct">0%</div>
+          <div class="stage-sub">요행 없음</div>
+        </div>
+        <div class="stage s-시">
+          <div class="stage-icon">⏱</div>
+          <div class="stage-name">시</div>
+          <div class="stage-count">0</div>
+          <div class="stage-pct">0%</div>
+          <div class="stage-sub">집착으로 시간 손실</div>
+        </div>
+        <div class="stage s-실">
+          <div class="stage-icon">⚠️</div>
+          <div class="stage-name">실</div>
+          <div class="stage-count">2</div>
+          <div class="stage-pct">6.7%</div>
+          <div class="stage-sub">28, 29번 (8점)</div>
+        </div>
+        <div class="stage s-모">
+          <div class="stage-icon">❌</div>
+          <div class="stage-name">모</div>
+          <div class="stage-count">5</div>
+          <div class="stage-pct">16.7%</div>
+          <div class="stage-sub">11, 13, 15, 21, 22번 (20점)</div>
+        </div>
+      </div>
+
+      <!-- 문항 분포표 -->
+      <table class="dist-table">
+        <thead>
+          <tr>
+            <th>단계</th>
+            <th>문항 수 / 점수</th>
+            <th>해당 문항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="dt-stage dt-확">확 ✅</span></td>
+            <td>23문항 / 72점</td>
+            <td>
+              <span class="num-pill">1~10</span><span class="num-pill">12</span><span class="num-pill">14</span>
+              <span class="num-pill">16~20</span><span class="num-pill">23~27</span><span class="num-pill">30</span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="dt-stage dt-찍">찍 🎲</span></td>
+            <td>0문항 / 0점</td>
+            <td style="color:var(--gray-400); font-style:italic;">해당 없음</td>
+          </tr>
+          <tr>
+            <td><span class="dt-stage dt-시">시 ⏱</span></td>
+            <td>0문항 / 0점</td>
+            <td style="color:var(--gray-400); font-style:italic;">해당 없음 (단, 집착으로 인한 시간 손실 발생)</td>
+          </tr>
+          <tr>
+            <td><span class="dt-stage dt-실">실 ⚠️</span></td>
+            <td>2문항 / 8점</td>
+            <td>
+              <span class="num-pill">28번</span> 대칭성 미이용
+              <span class="num-pill">29번</span> 경우의 수 1개 누락
+            </td>
+          </tr>
+          <tr>
+            <td><span class="dt-stage dt-모">모 ❌</span></td>
+            <td>5문항 / 20점</td>
+            <td>
+              <span class="num-pill">11번</span> 극한 꼴
+              <span class="num-pill">13번</span> 문제 오독
+              <span class="num-pill">15번</span>
+              <span class="num-pill">21번</span>
+              <span class="num-pill">22번</span> 케이스 분류
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3종 지표 -->
+      <div class="score-trio">
+        <div class="trio-card tc-p">
+          <div class="trio-label">P점수 — 진짜 내 실력</div>
+          <div class="trio-value">72</div>
+          <div class="trio-desc">'찍' 0문항<br>원점수 = P점수</div>
+        </div>
+        <div class="trio-card tc-a">
+          <div class="trio-label">메타 A점수 — 스킬 보완</div>
+          <div class="trio-value">76</div>
+          <div class="trio-desc">P 72점<br>+ 실수 8점 × 50%</div>
+        </div>
+        <div class="trio-card tc-aplus">
+          <div class="trio-label">메타 A+점수 — 완전 회수</div>
+          <div class="trio-value">90</div>
+          <div class="trio-desc">P 72점 + 실수 8점<br>+ 모름 20점 × 50%</div>
+        </div>
+      </div>
+
+      <!-- 학생 수기 코멘트 -->
+      <div class="memo-box">
+        <div class="memo-title">✏️ 학생 직접 수기 코멘트 — 뛰어난 자기 진단</div>
+        <span class="memo-tag">"11번에서 막히고 당황"</span>
+        <span class="memo-tag">"13번에서 막히고 멘탈 흔들림"</span>
+        <span class="memo-tag">"4점 문항에 10분 이상 집착"</span>
+        <span class="memo-tag">"문제도 제대로 못읽음"</span>
+        <span class="memo-tag">"대칭성 이용"</span>
+        <span class="memo-tag">"경우의 수 1개 빼먹음"</span>
+        <span class="memo-tag">"k 홀수·짝수 나눠서 노가다하기"</span>
+        <span class="memo-tag">"극한문제(꼴) 아쉽ㅠ"</span>
+        <span class="memo-tag">"안 풀리면 넘기는 연습"</span>
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-title">🌟 분석 요약 — 메타인지 우수, 시험 심리 통제가 관건</div>
+        <p>손지예 학생은 '찍'이나 '시'가 0개일 정도로 <strong>자신의 지식 상태에 대해 매우 정직하고 훌륭한 객관화 능력(메타인지)</strong>을 갖추고 있습니다. 기본 점수 P점수(72점)는 안정적이나, <strong>낯선 번호대(11, 13번)에서의 심리적 압박과 조건 해석 누락</strong>으로 인해 특정 4점 문항에서 연쇄적인 무너짐이 발생하고 있습니다.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+      <span class="section-num">2</span>
+      <span class="section-title">영역별 약점 분석 및 취약 SIGNAL</span>
+      <div class="section-line"></div>
+
+      <p style="font-size:14px; color:var(--gray-600); margin-bottom:18px; line-height:1.8;">
+        학생이 직접 작성한 오답 원인과 자기평가를 해부하여 도출한 취약 SIGNAL입니다.
+      </p>
+
+      <!-- 멘탈 관리 -->
+      <div class="area-card">
+        <div class="area-header ah-mental">
+          <span class="area-tag">멘탈 관리</span>
+          낯선 번호대의 압박과 치명적인 시간 집착
+        </div>
+        <div class="area-body">
+          <div class="err-badges">
+            <span class="err-badge eb-mental">11번 당황 → 13번 멘탈 붕괴</span>
+            <span class="err-badge eb-mental">4점 문항 10분 이상 집착</span>
+          </div>
+          <p>학생은 시험 과정 평가에서 <strong>"11번에서 막히고 당황"</strong>, <strong>"13번에서 막히고 당황하여 멘탈이 흔들림"</strong>, <strong>"특정 4점 문항에 10분 이상 집착하여 시간 다 날림"</strong>이라고 매우 구체적으로 고백했습니다. 이는 수학적 지식의 부족 이전에, 안 풀리는 문제를 유연하게 넘기지 못해 전체 시험 운영을 망치는 전형적인 <strong>'시험 심리 통제 실패'</strong>입니다.</p>
+        </div>
+      </div>
+
+      <!-- 발문 오독 -->
+      <div class="area-card">
+        <div class="area-header ah-read">
+          <span class="area-tag">발문 오독</span>
+          기본 조건 확인 누락 및 경우의 수 빠짐
+        </div>
+        <div class="area-body">
+          <div class="err-badges">
+            <span class="err-badge eb-sil">실 — 28번 대칭성 누락</span>
+            <span class="err-badge eb-sil">실 — 29번 경우의 수 1개 빠짐</span>
+            <span class="err-badge eb-mental">모 — 13번 문제 오독</span>
+          </div>
+          <p>13번 문항의 오답 원인으로 <strong>"문제도 제대로 못 읽음"</strong>을 적었고, 체크리스트에도 <strong>"주어진 기본 조건(정수, 양수 등) 확인 누락"</strong>을 표시했습니다. 28번은 <strong>"대칭성 이용"</strong>을 놓쳤고, 29번은 <strong>"경우의 수 1개 빼먹음"</strong>으로 실수했습니다. 문제를 꼼꼼하게 읽고 조건을 시각화(밑줄·동그라미)하는 습관이 잡혀있지 않아 충분히 맞출 수 있는 문제를 날리고 있습니다.</p>
+        </div>
+      </div>
+
+      <!-- 케이스 분류 -->
+      <div class="area-card">
+        <div class="area-header ah-case">
+          <span class="area-tag">케이스 분류</span>
+          고난도 문항의 구조화 능력 및 꼴 맞추기 훈련 부족
+        </div>
+        <div class="area-body">
+          <div class="err-badges">
+            <span class="err-badge eb-mo">모 — 22번 홀·짝 케이스 미완성</span>
+            <span class="err-badge eb-mo">모 — 11번 극한 꼴 미숙</span>
+          </div>
+          <p>22번 문항에 대해 <strong>"k 홀수, 짝수일 때 나눠서 노가다하기"</strong>라는 올바른 방향을 알았음에도 '규칙을 못 찾았다'고 적었습니다. 11번 역시 <strong>"극한문제(꼴 가지고 푸는 거) 아쉽ㅠ"</strong>라고 적었습니다. 아이디어는 떠오르나 이를 끝까지 밀고 나가는 <strong>풀이 체력(구조화 능력)</strong>이 부족합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+      <span class="section-num">3</span>
+      <span class="section-title">목표 달성(가천대)을 위한 전문가 코칭 솔루션</span>
+      <div class="section-line"></div>
+
+      <p style="font-size:14px; color:var(--gray-600); margin-bottom:20px; line-height:1.8;">
+        현재 72점에서 메타 A+ 점수인 <strong style="color:var(--green);">90점대로 진입</strong>하기 위해 가장 시급한 행동 교정 솔루션을 제시합니다. 가천대 진학을 위한 안정적인 백분위 확보가 목표입니다.
+      </p>
+
+      <!-- 솔루션 1 -->
+      <div class="sol-card sol-1">
+        <div class="sol-num">🎯 솔루션 1 <span class="urgent-badge">가장 시급</span></div>
+        <div class="sol-title">학생 스스로 제안한 '안 풀리면 넘기는 연습' — 3분 룰 강제 적용</div>
+        <div class="sol-body">
+          <p>지예 학생 스스로 보완 전략에 <strong>"안 풀리면 넘기는 연습"</strong>을 적은 것은 메타인지가 매우 뛰어나다는 증거입니다. 이제 이를 실천해야 합니다.</p>
+
+          <div class="timer-box">
+            <div class="timer-icon">⏰</div>
+            <div class="timer-text">
+              <div class="timer-rule">3분 룰 — 어떤 문제든 예외 없이</div>
+              3분 내에 풀이의 견적이 서지 않으면 <strong>무조건 별표(★)를 치고 다음으로 넘어간다</strong>. 11번, 13번에서 막혔을 때 바로 12, 14, 16번으로 넘어가 멘탈을 보존한 뒤 남는 시간에 돌아오는 <strong>'순서 스킵 훈련'</strong>이 최우선 과제.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 솔루션 2 -->
+      <div class="sol-card sol-2">
+        <div class="sol-num">🎯 솔루션 2</div>
+        <div class="sol-title">'조건 체크리스트' 시각화 훈련 — 문제 오독 방지</div>
+        <div class="sol-body">
+          <p>문제를 제대로 못 읽거나 경우의 수를 빼먹는 실수를 없애야 합니다.</p>
+          <div class="sol-action">
+            <div class="sol-action-label">🎯 행동 강령 1 — 핵심 조건 동그라미</div>
+            문제를 읽을 때 눈으로만 읽지 마세요. 발문에 등장하는 <strong>'자연수', '양수', '대칭성', '최댓값' 등의 핵심 조건에 무조건 동그라미나 형광펜을 치는 시각화 강령</strong>을 도입하십시오.
+          </div>
+          <div class="sol-action">
+            <div class="sol-action-label">🎯 행동 강령 2 — 경우의 수 번호 매기기</div>
+            29번처럼 경우의 수를 세는 문제는 여백에 <strong>'1), 2), 3)'</strong> 번호를 매겨가며 분류하는 구조화된 필기 습관을 들여야 합니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 솔루션 3 -->
+      <div class="sol-card sol-3">
+        <div class="sol-num">🎯 솔루션 3</div>
+        <div class="sol-title">케이스 분류(노가다) 타겟 N제 훈련</div>
+        <div class="sol-body">
+          <p>22번처럼 홀·짝을 나누거나 수열의 규칙을 찾는 노가다 문제는 가천대 수리논술이나 수능 고득점을 위해 반드시 넘어야 할 산입니다.</p>
+          <div class="sol-action">
+            <div class="sol-action-label">🎯 행동 강령 — 케이스 분류 집중 훈련</div>
+            수능특강 및 기출문제에서 <strong>'수열의 귀납적 정의'나 '케이스 분류'가 필요한 4점 문항만 30문제 모아서 집중 훈련</strong>하세요. 처음부터 끝까지 본인의 손으로 수형도를 그리거나 표를 만들어 규칙을 발견해 내는 <strong>'엉덩이 싸움' 훈련</strong>이 필요합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL -->
+    <div class="final-box">
+      <div class="final-label">💡 최종 처방</div>
+      <p>지예 학생은 자신의 취약점(멘탈 흔들림, 집착, 오독)을 스스로 정확히 진단해 내는 <strong>매우 우수한 자기 객관화 능력</strong>을 갖추고 있습니다. 본인이 직접 세운 <strong>'넘기는 연습'과 '계산 실수 노트 작성' 전략만 철저히 지킨다면</strong>, 숨겨진 메타 A+ 점수(90점)를 실제 수능에서 완벽하게 구현해 낼 수 있을 것입니다.</p>
+      <div class="final-highlights">
+        <div class="final-hl">
+          <div class="final-hl-num">핵심 과제 ①</div>
+          <strong>3분 룰 — 순서 스킵 훈련</strong><br>
+          11·13번 집착 차단 → 멘탈 보존
+        </div>
+        <div class="final-hl">
+          <div class="final-hl-num">핵심 과제 ②</div>
+          <strong>조건 시각화 + 케이스 분류</strong><br>
+          동그라미 강령 → 실수 8점 완전 회수
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">이든관리형학습센터 · 메타PRO</div>
+    <div>미사강변대로 80 그린프라자 7층 ｜ 010-8442-2817</div>
+  </div>
+
+</div>
+
+</body>
+</html>
